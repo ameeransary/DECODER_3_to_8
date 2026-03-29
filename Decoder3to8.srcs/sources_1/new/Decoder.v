@@ -1,0 +1,43 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 04.10.2025 21:28:18
+// Design Name: 
+// Module Name: Decoder
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
+
+
+module Decoder3to8 (input [2:0] A,
+input EN,   
+output reg [7:0] Y);
+always @(*) begin
+if (EN) begin
+case (A)
+3'b000: Y = 8'b00000001;
+3'b001: Y = 8'b00000010;
+3'b010: Y = 8'b00000100;
+3'b011: Y = 8'b00001000;
+3'b100: Y = 8'b00010000;
+3'b101: Y = 8'b00100000;
+3'b110: Y = 8'b01000000;
+3'b111: Y = 8'b10000000;
+endcase
+end
+else
+Y = 8'b00000000;
+end
+endmodule
+
